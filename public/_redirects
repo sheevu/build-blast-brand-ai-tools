@@ -26,5 +26,4 @@ https://www.vyapai.in/* https://vyapai.in/:splat 301!
 /services/SaaSDevelopment /services/saas-ai-mvp-development 301
 /services/BusinessGrowthConsultation /services/business-growth-consultation 301
 
-# Fallback: Serve index.html for all SPA routes (React Router handles 404 in-app)
-/* /index.html 200
+# Unmatched paths use Cloudflare Pages' automatic SPA fallback.

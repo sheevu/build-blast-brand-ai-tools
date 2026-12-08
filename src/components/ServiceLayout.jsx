@@ -26,7 +26,7 @@ const ServiceLayout = ({
   // Handle SEO updates dynamically on mount/update
   useEffect(() => {
     const cleanTitle = title.replace(/[🌱🚀🏪📱💎📈⚡]/g, '').trim();
-    const pageUrl = `https://vyapai.in${pagePath}`;
+    const pageUrl = `https://vyapai.in${pagePath.replace(/\/+$/, '').toLowerCase()}`;
     const fullTitle = `${cleanTitle} from ${price} | Sudarshan AI Labs Lucknow`;
     const fullDesc = seoDescription || `${cleanTitle} by Sudarshan AI Labs in Lucknow. ${description}`.slice(0, 300);
     const setMeta = (selector, attributes, content) => {
@@ -39,17 +39,9 @@ const ServiceLayout = ({
       tag.setAttribute('content', content);
     };
     document.title = fullTitle;
-    let canonicalTag = document.querySelector('link[rel="canonical"]');
-    if (!canonicalTag) {
-      canonicalTag = document.createElement('link');
-      canonicalTag.rel = 'canonical';
-      document.head.appendChild(canonicalTag);
-    }
-    canonicalTag.href = pageUrl;
     setMeta('meta[name="description"]', { name: 'description' }, fullDesc);
     setMeta('meta[property="og:title"]', { property: 'og:title' }, fullTitle);
     setMeta('meta[property="og:description"]', { property: 'og:description' }, fullDesc);
-    setMeta('meta[property="og:url"]', { property: 'og:url' }, pageUrl);
     setMeta('meta[name="twitter:card"]', { name: 'twitter:card' }, 'summary_large_image');
     setMeta('meta[name="twitter:title"]', { name: 'twitter:title' }, fullTitle);
     setMeta('meta[name="twitter:description"]', { name: 'twitter:description' }, fullDesc);

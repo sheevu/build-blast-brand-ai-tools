@@ -10,7 +10,9 @@
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "check": "npm run lint && npm run build",
     "preview": "npm run build && wrangler dev --config wrangler.jsonc",
-    "deploy": "npm run build && wrangler deploy --config wrangler.jsonc"
+    "deploy": "npm run build && wrangler deploy --config wrangler.jsonc",
+    "postbuild": "node scripts/generate-route-html.mjs && npm run test:seo",
+    "test:seo": "node --test scripts/route-html.test.mjs"
   },
   "dependencies": {
     "firebase": "^12.5.0",

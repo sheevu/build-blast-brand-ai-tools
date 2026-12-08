@@ -12,13 +12,6 @@ const ServicesPage = () => {
     const pageTitle = 'Digital Marketing, SEO & AI Services in Lucknow | Sudarshan AI Labs';
     const description = 'Compare 19 website, Google, WhatsApp, social media and AI services for Lucknow MSMEs, with transparent INR pricing from ₹89.';
     document.title = pageTitle;
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = pageUrl;
     const setMeta = (selector, attrs, content) => {
       let tag = document.querySelector(selector);
       if (!tag) {
@@ -31,7 +24,6 @@ const ServicesPage = () => {
     setMeta('meta[name="description"]', { name: 'description' }, description);
     setMeta('meta[property="og:title"]', { property: 'og:title' }, pageTitle);
     setMeta('meta[property="og:description"]', { property: 'og:description' }, description);
-    setMeta('meta[property="og:url"]', { property: 'og:url' }, pageUrl);
     const schema = {
       '@context': 'https://schema.org',
       '@graph': [

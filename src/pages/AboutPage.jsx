@@ -13,13 +13,6 @@ export default function AboutPage() {
     const pageTitle = 'About Sudarshan AI Labs | AI and Digital Growth for Indian MSMEs';
     const description = 'Learn about Sudarshan AI Labs, a Lucknow-based company building practical AI, digital marketing, and automation services for Indian MSMEs.';
     document.title = pageTitle;
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = pageUrl;
     const setMeta = (selector, attrs, content) => {
       let tag = document.querySelector(selector);
       if (!tag) {
@@ -32,7 +25,6 @@ export default function AboutPage() {
     setMeta('meta[name="description"]', { name: 'description' }, description);
     setMeta('meta[property="og:title"]', { property: 'og:title' }, pageTitle);
     setMeta('meta[property="og:description"]', { property: 'og:description' }, description);
-    setMeta('meta[property="og:url"]', { property: 'og:url' }, pageUrl);
     const schema = {
       '@context': 'https://schema.org',
       '@graph': [

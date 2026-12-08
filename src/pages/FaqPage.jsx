@@ -195,15 +195,6 @@ export default function FaqPage() {
 
     document.title = pageTitle;
 
-    // Canonical link
-    let canonicalTag = document.querySelector('link[rel="canonical"]');
-    if (!canonicalTag) {
-      canonicalTag = document.createElement('link');
-      canonicalTag.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalTag);
-    }
-    canonicalTag.setAttribute('href', pageUrl);
-
     // Meta helpers
     const setMeta = (selector, nameAttr, attrVal, content) => {
       let tag = document.querySelector(selector);
@@ -219,7 +210,6 @@ export default function FaqPage() {
     setMeta('meta[name="keywords"]', 'name', 'keywords', pageKeywords);
     setMeta('meta[property="og:title"]', 'property', 'og:title', pageTitle);
     setMeta('meta[property="og:description"]', 'property', 'og:description', pageDesc);
-    setMeta('meta[property="og:url"]', 'property', 'og:url', pageUrl);
 
     // Inject FAQPage JSON-LD Schema
     const faqSchemaData = {
